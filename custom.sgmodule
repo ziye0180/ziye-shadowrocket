@@ -33,9 +33,40 @@
 # ---------- 
 
 [Rule]
-# 你指定的直连站点（完整域名）
+# 你指定的直连站点
 DOMAIN-SUFFIX,aismrti.com,DIRECT
 DOMAIN-SUFFIX,xiaojuexing.com,DIRECT
+
+# 微信相关域名直连
+DOMAIN-SUFFIX,wechat.com,DIRECT
+DOMAIN-SUFFIX,weixin.com,DIRECT
+DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+DOMAIN-SUFFIX,wx.qq.com,DIRECT
+DOMAIN-SUFFIX,qq.com,DIRECT
+DOMAIN-SUFFIX,gtimg.cn,DIRECT
+DOMAIN-SUFFIX,gtimg.com,DIRECT
+DOMAIN-SUFFIX,weixinbridge.com,DIRECT
+DOMAIN-SUFFIX,qpic.cn,DIRECT
+DOMAIN-SUFFIX,servicewechat.com,DIRECT
+
+# 支付宝相关域名直连
+DOMAIN-SUFFIX,alipay.com,DIRECT
+DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+DOMAIN-SUFFIX,alipay.cn,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,tmall.com,DIRECT
+DOMAIN-SUFFIX,alibaba.com,DIRECT
+DOMAIN-SUFFIX,aliapp.org,DIRECT
+DOMAIN-SUFFIX,amap.com,DIRECT
+DOMAIN-SUFFIX,autonavi.com,DIRECT
+DOMAIN-SUFFIX,alibabausercontent.com,DIRECT
+
+# 微信 IP 段直连
+IP-CIDR,101.32.0.0/16,DIRECT
+IP-CIDR,101.33.0.0/16,DIRECT
+IP-CIDR,129.226.0.0/16,DIRECT
+IP-CIDR,182.254.0.0/16,DIRECT
 
 # 局域网直连
 IP-CIDR,10.0.0.0/8,DIRECT
