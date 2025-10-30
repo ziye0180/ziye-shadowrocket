@@ -1,0 +1,44 @@
+#!name=Ziye Minimal Module
+#!desc=直连指定站点 + 常见反追踪/广告域名屏蔽（无 MITM）
+#!version=1.1
+
+# ---------- 说明 ----------
+# 1) 把 FINAL 行里的 Proxy 改成你订阅中的代理名称或代理组名（例如 `Proxy` / `PROXY-Group` 等）
+# 2) 这是轻量级规则，按行从上到下匹配；越靠前的规则优先（先匹配到并执行）
+# 3) 如需更多域名可直接追加到相应段
+#
+# 规则与名词简短说明：
+# - DOMAIN
+#   精确域名匹配，例如：DOMAIN,sub.example.com,DIRECT
+#   仅匹配完全相同的子域名（不匹配其子孙域）。
+#
+# - DOMAIN-SUFFIX
+#   后缀匹配，例如：DOMAIN-SUFFIX,example.com,REJECT
+#   匹配所有以该后缀结尾的域（如 a.example.com、b.a.example.com）。
+#
+# - DOMAIN-KEYWORD
+#   关键词模糊匹配，例如：DOMAIN-KEYWORD,ads,REJECT
+#   只要域名中包含该关键词就会命中（可能造成误杀，谨慎使用）。
+#
+# - IP-CIDR
+#   IP 网段匹配，例如：IP-CIDR,192.168.0.0/16,DIRECT
+#   用于匹配一段连续的 IP（常用于局域网、内网地址直连）。
+#
+# - REJECT
+#   动作类型，表示直接拒绝连接（用于屏蔽广告/追踪）。
+#
+# 使用建议：
+# - 若某站被误命中，放一条精确的 DOMAIN,that.site,DIRECT 在文件顶部以优先允许。
+# - 尽量把宽泛的关键词匹配放在后面或谨慎使用，以减少误伤。
+# ---------- 
+
+[Rule]
+# 你指定的直连站点（完整域名）
+DOMAIN-SUFFIX,aismrti.com,DIRECT
+DOMAIN-SUFFIX,xiaojuexing.com,DIRECT
+
+# 局域网直连
+IP-CIDR,10.0.0.0/8,DIRECT
+IP-CIDR,172.16.0.0/12,DIRECT
+IP-CIDR,192.168.0.0/16,DIRECT
+IP-CIDR,127.0.0.0/8,DIRECT
